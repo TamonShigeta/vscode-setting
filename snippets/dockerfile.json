@@ -1,0 +1,27 @@
+{
+"Dockerfile for Node.js with basic auth and env build args": {
+  "prefix": "doc",
+  "body": [
+    "FROM node:23.11.0-slim",
+    "",
+    "WORKDIR /usr/src/app",
+    "",
+    "COPY . ./",
+    "RUN npm install",
+    "RUN npm rebuild node-sass",
+    "",
+    "EXPOSE 8080",
+    "",
+    "ARG is_auth",
+    "ARG env",
+    "ENV ENABLE_BASIC_AUTH=${is_auth}",
+    "ENV NEXT_PUBLIC_APP_ENV=${env}",
+    "",
+    "RUN npm run build",
+    "",
+    "CMD [ \"npm\", \"run\", \"start\" ]"
+  ],
+  "description": "Dockerfile for Next.js app with build-time ARGs"
+}
+
+}

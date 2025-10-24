@@ -1,0 +1,60 @@
+{
+  "files.associations": {
+    "*.tpl": "html"
+  },
+  "files.insertFinalNewline": true,
+  "security.workspace.trust.untrustedFiles": "open",
+  "editor.scrollBeyondLastLine": false,
+  "editor.padding.bottom": 100,
+  "[html]": {
+    "editor.defaultFormatter": "j69.ejs-beautify"
+  },
+  "htmltagwrap.tag": "picture",
+  "explorer.confirmDelete": false,
+  "[csharp]": {
+    "editor.defaultFormatter": null
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.path": "latest",
+  "explorer.compactFolders": false,
+  "omnisharp.disableMSBuildDiagnosticWarning": true,
+  "omnisharp.useModernNet": false,
+  "editor.codeLens": false,
+  "editor.detectIndentation": false,
+  "editor.tabSize": 2,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "liveServer.settings.donotVerifyTags": true,
+  "typescript.updateImportsOnFileMove.enabled": "never",
+  "files.exclude": {
+    "**/.DS_Store": false,
+    "**/.git": false,
+    "**/.hg": false,
+    "**/.svn": false,
+    "**/CVS": false,
+    "**/Thumbs.db": false
+  },
+  "workbench.iconTheme": "material-icon-theme",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go"
+  },
+  "ruff.enable": true,
+  "[ejs]": {},
+  "editor.renderWhitespace": "all",
+  "window.commandCenter": false,
+  "search.useParentIgnoreFiles": true,
+  "search.useGlobalIgnoreFiles": true,
+  "notebook.defaultFormatter": "esbenp.prettier-vscode",
+  "workbench.colorTheme": "Default Dark Modern",
+  "makefile.configureOnOpen": false,
+  "workbench.tree.indent": 20,
+  "explorer.sortOrderLexicographicOptions": "upper",
+  "editor.formatOnSave": true
+}

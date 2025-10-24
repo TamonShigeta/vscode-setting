@@ -1,0 +1,53 @@
+{
+  "Next.js middleware with basic auth and Twitterbot bypass": {
+    "prefix": "mid",
+    "body": [
+      "import { NextRequest, NextResponse, userAgent } from 'next/server';",
+      "",
+      "export const config = {",
+      "  matcher: ['/:path*'],",
+      "};",
+      "",
+      "export function middleware(req: NextRequest) {",
+      "  const { ua } = userAgent(req);",
+      "  if (ua.indexOf('Twitterbot/1.0') > -1) {",
+      "    return NextResponse.next();",
+      "  }",
+      "",
+      "  if (process.env.NODE_ENV === 'development' || process.env.ENABLE_BASIC_AUTH === 'false')",
+      "    return NextResponse.next();",
+      "",
+      "  const basicAuth = req.headers.get('authorization');",
+      "  const url = req.nextUrl;",
+      "",
+      "  if (basicAuth) {",
+      "    const authValue = basicAuth.split(' ')[1];",
+      "    const [user, pwd] = atob(authValue).split(':');",
+      "",
+      "    if (user === 'days365' && pwd === 'UNi9dshV') {",
+      "      return NextResponse.next();",
+      "    }",
+      "  }",
+      "  url.pathname = '/api/auth';",
+      "",
+      "  return NextResponse.rewrite(url);",
+      "}"
+    ],
+    "description": "Next.js middleware with Twitterbot and basic auth handling"
+  },
+
+
+  "Basic auth response API handler for Next.js": {
+    "prefix": "auth",
+    "body": [
+      "import type { NextApiRequest, NextApiResponse } from 'next';",
+      "",
+      "export default function handler(_: NextApiRequest, res: NextApiResponse) {",
+      "  res.setHeader('WWW-authenticate', 'Basic realm=\"Secure Area\"');",
+      "  res.statusCode = 401;",
+      "  res.end(`Auth Required.`);",
+      "}"
+    ],
+    "description": "API route that returns 401 Basic Auth required"
+  }
+}

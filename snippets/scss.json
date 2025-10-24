@@ -1,0 +1,58 @@
+{
+  "includepc": {
+    "prefix": "@pc",
+    "body": [
+      "@include pc {",
+      "$1",
+      "}"
+    ],
+  },
+
+  "includesp": {
+    "prefix": "@sp",
+    "body": [
+      "@include sp {",
+      "$1",
+      "}"
+    ],
+  },
+
+  "aspectBox": {
+    "prefix": "aspe",
+    "body": [
+      ".aspectRatioBox {",
+      "  width: 100%; /* 幅は自由に調整可能 */",
+      "  /* 920x676のアスペクト比を維持するには676 / 920 = 0.7348 */",
+      "  padding-top: 73.48%; /* アスペクト比を維持 */",
+      "  position: relative; /* 子要素を絶対配置するためにrelativeにする */",
+      "}",
+      "",
+      ".aspectRatioBox > * {",
+      "  position: absolute;",
+      "  top: 0;",
+      "  left: 0;",
+      "  width: 100%;",
+      "  height: 100%;",
+      "}"
+    ],
+  },
+
+  "calc": {
+    "prefix": "cal",
+    "body": [
+      "calc_percent($1)",
+    ],
+  },
+
+  "SassMixins": {
+  "prefix": "resbox",
+  "body": [
+      "@mixin resbox(\\$w: ${1:1280}, \\$h: ${2:1000}, \\$vw: ${3:100vw}, \\$vh: ${4:100vh}) {",
+      "  aspect-ratio: #{\\$w} / #{\\$h};",
+      "  width: min(#{\\$vw}, calc(#{\\$vh} * (\\$w / \\$h)), #{\\$w}px);",
+      "  max-width: #{\\$w}px;",
+      "  max-height: #{\\$h}px;",
+      "}"
+    ]
+  }
+}

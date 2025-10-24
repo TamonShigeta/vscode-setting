@@ -1,0 +1,23 @@
+{
+"Makefile docker build/push": {
+  "prefix": "ma",
+  "body": [
+    "export GCP_PROJECT ?= days-cw",
+    "export APP_NAME ?= magical-mirai",
+    "",
+    "stage/docker/build:",
+    "\tdocker build --rm -f Dockerfile --platform=linux/amd64 -t asia-northeast1-docker.pkg.dev/\\${GCP_PROJECT}/\\${APP_NAME}/stage:latest . --build-arg is_auth=true --build-arg env=stage",
+    "",
+    "stage/docker/push: stage/docker/build",
+    "\tdocker push asia-northeast1-docker.pkg.dev/\\${GCP_PROJECT}/\\${APP_NAME}/stage:latest",
+    "",
+    "prod/docker/build:",
+    "\tdocker build --rm -f Dockerfile --platform=linux/amd64 -t asia-northeast1-docker.pkg.dev/\\${GCP_PROJECT}/\\${APP_NAME}/prod:latest . --build-arg is_auth=false --build-arg env=prod",
+    "",
+    "prod/docker/push: prod/docker/build",
+    "\tdocker push asia-northeast1-docker.pkg.dev/\\${GCP_PROJECT}/\\${APP_NAME}/prod:latest"
+  ],
+  "description": "Makefile docker build/push"
+}
+
+}

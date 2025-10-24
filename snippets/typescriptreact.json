@@ -1,0 +1,37 @@
+{
+  "styles": {
+    "prefix": "cl",
+    "body": [
+      "className={styles.$1}"
+    ]
+  },
+  "picture": {
+    "prefix": "pic",
+    "body": [
+      "<picture>",
+      "  <source srcSet=\"${1:pc}\" media=\"(min-width:768px)\" />",
+      "  <img src=\"${2:sp}\" alt=\"\" />",
+      "</picture>"
+    ]
+  },
+  "ImageComponent": {
+    "prefix": "ima",
+    "body": [
+      "<div style={{ position: 'relative', width: '100%', height: 'auto' }}>",
+      "  <Image",
+      "    src=\"${1:/example.jpg}\"",
+      "    alt=\"${2:}\"",
+      "    layout=\"responsive\"",
+      "    width={${3:16}}",
+      "    height={${4:9}}",
+      "  />",
+      "</div>"
+    ]
+  },
+  "importStyles": {
+    "prefix": "st",
+    "body": [
+      "import styles from '$1'"
+    ]
+  },
+}
